@@ -5488,7 +5488,7 @@ const SHAPES=[
    is a setting, applied once as the clip is loaded, and every path in the code
    below can go on saying .mp3 without a single one of them being wrong.
    Change AUDIO.ext to ".mp3" if the library is ever re-cut. */
-const BUILD="v292 · 21 November 2026";
+const BUILD="v293 · 29 November 2026";
 const AUDIO={base:"audio/",ext:".m4a",last:"—",el:{},buf:{},cur:null,src:null,order:[],
  missing:{},scope:null};
 /* ---- when there is no sound ----
@@ -9323,7 +9323,7 @@ function numq(){
  const trio=[n].concat(near), rot=(S.nq*2+n)%3;
  const opts=trio.slice(rot).concat(trio.slice(0,rot));
  return wrap(`<div class="wordbig" style="font-size:22px">${esc(numName(t,o))}</div>
-  <button class="hearbtn ghost" data-clip="num/n${pad(n,2)}.mp3"><span class="bars"><i></i><i></i><i></i></span>hear it</button>`,S.nq,NUMQ.length)
+  <button class="hearbtn ghost" data-clip="num/n${pad(n,3)}.mp3"><span class="bars"><i></i><i></i><i></i></span>hear it</button>`,S.nq,NUMQ.length)
  +`<div class="controls c3">${opts.map(x=>`<button class="ctl" style="font-size:22px"
    ${S.nqa!==null?'disabled':''} data-nq="${x}">${x}</button>`).join("")}</div>
   ${S.nqa!==null?face(S.nqa===n?"⭐":"🤔",S.nqa===n?`Yes — ${n}.`:`It was ${n}. <b class="ff">cappanɗe</b> means tens.`)

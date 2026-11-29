@@ -69,7 +69,7 @@ spelling.
 
 - Spoken instruction clips do not yet exist, so the course is adult-mediated for now:
   a grown-up reads the stage instruction from the drawer.
-- Some phrase and marker recordings referenced by the build are still missing.
+- Recorded with Amadu Sajoh Bah (29 Nov 2026): words, phrases, the four little words, numbers, family words, and syllables for the first ten consonants. Still missing: w39-sg (yitere), and numbers not in the recorded set.
 - The vocabulary swap — replacing primer nouns that are not everyday words for diaspora
   children — is in progress and being checked with family in Guinea.
 
