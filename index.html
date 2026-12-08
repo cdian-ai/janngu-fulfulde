@@ -5488,8 +5488,8 @@ const SHAPES=[
    is a setting, applied once as the clip is loaded, and every path in the code
    below can go on saying .mp3 without a single one of them being wrong.
    Change AUDIO.ext to ".mp3" if the library is ever re-cut. */
-const BUILD="v295 · 29 November 2026";
-const AUDIO={base:"audio/",ext:".m4a?v=295",last:"—",el:{},buf:{},cur:null,src:null,order:[],
+const BUILD="v296 · 8 December 2026";
+const AUDIO={base:"audio/",ext:".m4a?v=296",last:"—",el:{},buf:{},cur:null,src:null,order:[],
  missing:{},scope:null};
 /* ---- when there is no sound ----
    Every clip path in this course is wired and none of them is recorded yet, so
@@ -5667,9 +5667,9 @@ const ACTS={
  wordmac3:{t:"Which little word?",em:"❓",u:1,n:"6 to answer, then the machine",
   say:"Which little word goes in front of this one?",
   ad:["Which little word?","Six words, four little ones to choose from, no scoring and no penalty for a wrong tap. Then the machine itself, where any of the thirty-three can be turned through its four forms. The asking was the tail of a very long stop before this; on its own it is a short one a child can walk into and finish."]},
- greet:{t:"Jaaraama",em:"👋",u:1,n:"5 greetings",
+ greet:{t:"Jaaraama",em:"👋",u:1,n:"3 greetings",
   say:"Someone greets you. What do you say back?",
-  ad:["Greetings","The only thing in this course a child can carry to a grandparent the same evening. Hear the greeting, choose the reply, then say it out loud. Amadu Sajoh Bah\u0027s five greetings. Where he gives two or three ways of saying it, the card shows them all."]},
+  ad:["Greetings","The only thing in this course a child can carry to a grandparent the same evening. Hear the greeting, choose the reply, then say it out loud. From Amadu Sajoh Bah\u0027s Greetings Plus sheet: hello, Hi\u0257a e jam? and Jam tun!, then hello to a grandfather, which takes On. The rest of his sheet is met along the road: someone greets the child on landing in Podor, Matam, Maamu, Pita, Dalaba, Timbo, Fugumba and Labe; the course greets them for the time of day each time it opens; the wave on the map says goodbye; and the family is asked after once the family words are learnt. Every one of those cards can be closed, and none is scored."]},
  kinfolk:{t:"Who is who",em:"👪",u:1,n:"9 people",
   say:"Listen. Then tap who it is.",
   ad:["Family words","baaba, neene, kotoo, jaaja, maama, pati \u2014 asked by picture. kaaw, bappa and yaaye are told rather than asked, because the difference between them is which side of the family they are on, which no face can show. pati is told, not asked, because it is a word for talking about your grandmother \u2014 to her face you say neene or neene maw\u0257o. Juuli\u2019s story uses maama, which still wants placing."]},
@@ -11056,6 +11056,7 @@ function dash(){
     </span></button>`;
  });
  h+=`</div>
+  ${S.done.has("greet")?`<button class="byebtn" data-bye>\ud83d\udc4b Oo!</button>`:""}
   <p class="footnote">Tap a Fouta to go there. Each one opens when the one before it
    is walked — but nothing you have finished ever closes again.</p></div>`;
  return h;
@@ -11866,19 +11867,20 @@ function crossing(){
    is which is part of knowing where you are from. reg:"" means it is said
    everywhere and carries no chip. */
 const GREET=[
- /* v291: Amadu Sajoh Bah's greetings for the recording list (Oct 2026), in his
-    order. Where he gives two or three ways of saying it, all of them are on the
-    card and in the one clip. Files: greet/0-say, greet/0-reply ... greet/4-reply. */
- {who:"\ud83e\uddd3", say:"No wa’i / Ko honno wa’i / No mbaɗɗaa?", en:"How are you?", reg:"",
-  reply:"Jam tun / Miɗo e jam.", ren:"Only peace / I am at peace"},
- {who:"\ud83d\udc69", say:"Hiɗa e jam?", en:"Are you at peace?", reg:"",
-  reply:"Jam tan / Miɗo e jam.", ren:"Only peace / I am at peace"},
- {who:"\ud83d\udc74", say:"Jannde nden le?", en:"And your studies?", reg:"",
-  reply:"Ko yettude Alla.", ren:"Praise be to God"},
- {who:"\ud83d\udc66", say:"En on tuma.", en:"Until next time", reg:"",
-  reply:"Awa, si Alla jaɓii.", ren:"Yes, if God wills"},
- {who:"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67", say:"Jaaraama.", en:"Thank you", reg:"",
-  reply:"Jaaraama.", ren:"Thank you too"}
+ /* v296: Amadu Sajoh Bah's updated sheet, Greetings Plus (Dec 2026). The home
+    stop keeps only the core a child can use the same evening: hello, the
+    question every greeting turns on, and the On that an elder is owed. The
+    rest of the sheet is met where it happens — landing in a town, opening
+    the course, leaving it — see HAILS below. opts fixes the three choices,
+    because the distractor that teaches On ("Jaaraama!" to a grandfather)
+    is exactly the one the automatic picker would throw out for sharing a
+    word. Files: greet/0-say, greet/0-reply ... greet/2-reply. */
+ {who:"🧒", say:"Jaaraama!", en:"Hello!", reg:"",
+  reply:"Jaaraama!", ren:"Hello!", opts:["Jaaraama!","Jam tun!","Oo!"]},
+ {who:"🧒", say:"Hiɗa e jam?", en:"Is everything good?", reg:"",
+  reply:"Jam tun!", ren:"Only peace! / All good!", opts:["Jam tun!","Jaaraama!","Awa."]},
+ {who:"👴", say:"Jaaraama!", en:"Hello!", reg:"to an elder: On",
+  reply:"On jaaraama!", ren:"Hello! (to a teacher or elder)", opts:["On jaaraama!","Jaaraama!","Jam tun!"]}
 ];
 
 /* ---- v237: the same card, twice, doing two jobs ----
@@ -11900,9 +11902,9 @@ function greet(){
      <span>say it to someone today</span></p>
    <button class="ctl" style="width:100%;margin-top:10px" data-finish>done \u2713</button></div>`;
  const gw=function(t){return String(t).toLowerCase().replace(/[^a-zɓɗŋñƴ’ ]/g," ").split(/\s+/).filter(function(w){return w.length>3})};
- const opts=[g.reply];
+ const opts=g.opts?g.opts.slice():[g.reply];
  GREET.forEach(function(x){
-  if(opts.length>=3||opts.indexOf(x.reply)>=0) return;
+  if(g.opts||opts.length>=3||opts.indexOf(x.reply)>=0) return;
   const w=gw(x.reply);
   if(opts.some(function(o){return gw(o).some(function(v){return w.indexOf(v)>=0})})) return;
   opts.push(x.reply);
@@ -11952,6 +11954,267 @@ function greet(){
      }).join("")}</div>`}
   </div>`,i,GREET.length,true);
 }
+
+
+/* ==========================================================================
+   v296: GREETINGS WHERE THEY HAPPEN
+   Amadu Sajoh Bah's updated sheet (Greetings Plus, Dec 2026) is forty-one
+   lines. Taught as one stop it would be a list a child finishes and forgets,
+   so it is spread over the moments the greetings actually belong to:
+     - the home stop opens the course with the core: Jaaraama, Hiɗa e jam? /
+       Jam tun!, and the On that an elder is owed (GREET above);
+     - landing in eight big towns, someone there greets the child: one new
+       greeting each, said to a friend or to an elder (HAILS below);
+     - opening the course, it greets the child for the time of day and the
+       child greets back in the On form;
+     - leaving, the wave on the map says goodbye for the time of day;
+     - after the family words at Pita's kin stop, the family is asked after.
+   None of it is scored and every card can be closed. A greeting the child has
+   met is stamped in S.hail so it greets them once, not on every landing.
+   Clips: audio/hail/<slug>.m4a, one per phrase, slug made by hlSlug() — the
+   full list is in the drawer and in the README.
+   ========================================================================== */
+const HF={kid:"🧒",tch:"👩‍🏫",old:"👴",gran:"👵",mum:"👩"};
+const HAILS={
+ podor:{place:"Podor",rounds:[{watch:[[HF.kid,"No wa’i?","What’s up?"]],
+   opts:["Jam tun!","Oo!","Awa."],right:["Jam tun!"],ren:{"Jam tun!":"All good!"}}]},
+ matam:{place:"Matam",rounds:[{watch:[[HF.kid,"No sottude?","Is it going well?"]],
+   opts:["No sottude fota, yettere Alla!","Oo!","Jaaraama!"],right:["No sottude fota, yettere Alla!"],
+   ren:{"No sottude fota, yettere Alla!":"It is going well, thank God"}}]},
+ maamu:{place:"Maamu",rounds:[{watch:[[HF.tch,"No wa’i jannde nden?","How is school?"]],
+   opts:["Yettere Alla!","Oo!","Awa."],right:["Yettere Alla!"],ren:{"Yettere Alla!":"Thank God!"}}]},
+ pita:{place:"Pita",rounds:[{watch:[[HF.kid,"Hiɗon e jam?","Is everything good? (to an elder)",1],[HF.gran,"Jam tun!","All good!"],
+    [HF.gran,"Hiɗa e jam?","Is everything good?"]],
+   opts:["Ko yettere Alla.","Oo!","Awa."],right:["Ko yettere Alla.","Jam tun!"],ren:{"Ko yettere Alla.":"Thank God."}}]},
+ dalaba:{place:"Dalaba",rounds:[{watch:[[HF.old,"🥭","",0,1]],elder:1,
+   opts:["Jaaraama!","On jaaraama!","Oo!"],right:["On jaaraama!"],ren:{"On jaaraama!":"Thank you! (to an elder)"},
+   after:[[HF.old,"Albarka!","Blessing"]]}]},
+ timbo:{place:"Timbo",rounds:[{watch:[[HF.old+HF.gran+HF.old,"🗣️","",0,1]],elder:1,
+   opts:["Accee hakkee yandi.","Oo!","Jam tun!"],right:["Accee hakkee yandi."],ren:{"Accee hakkee yandi.":"Please excuse me (to elders, to a group)"},
+   after:[[HF.old,"Awa.","OK"]]}]},
+ fugumba:{place:"Fugumba",rounds:[{watch:[[HF.gran,"💥","",0,1]],elder:1,
+   opts:["Yaafoɗon yandi.","Jaaraama!","Oo!"],right:["Yaafoɗon yandi."],ren:{"Yaafoɗon yandi.":"Please excuse me (to an elder)"},
+   after:[[HF.gran,"Albarka.","Blessing"]]}]},
+ labe:{place:"Labe",rounds:[{meet:[["🙂","Eyyo.","Yes"],["🙁","Oo’o.","No"],["🙏","Oo’owoye.","No (stronger, more polite)"]]}]},
+ kin:{after:"kinfolk",at:"mpens",rounds:[
+   {watch:[[HF.gran,"Ɓeyngure nden no e jam?","Is your family well?"]],opts:["Jam tun!","Oo!","Awa."],right:["Jam tun!","Yettere Alla!"]},
+   {watch:[[HF.gran,"Fayɓe ɓen no e jam?","Are the children well?"]],opts:["Yettere Alla!","Oo!","Awa."],right:["Jam tun!","Yettere Alla!"]},
+   {watch:[[HF.gran,"Boobo on no selli?","Is your baby healthy?"]],opts:["Jam tun!","Oo’o.","Jaaraama!"],right:["Jam tun!","Yettere Alla!"]},
+   {watch:[[HF.gran,"Golle ɗen no sottude?","And your work?"]],opts:["No sottude fota, yettere Alla!","Oo!","Awa."],right:["No sottude fota, yettere Alla!","Jam tun!"]}]}
+};
+const HAILPLACE={}; Object.keys(HAILS).forEach(function(k){ if(HAILS[k].place) HAILPLACE[HAILS[k].place]=k });
+const HGLOSS={"Jam tun!":"All good!","Yettere Alla!":"Thank God!","Oo!":"Bye!","Awa.":"OK","Jaaraama!":"Hello! / Thank you!",
+ "On jaaraama!":"Hello! / Thank you! (to an elder)","Oo’o.":"No","Awa, si Alla jaɓii.":"OK, God willing",
+ "En janngo, si Alla jaɓii.":"See you tomorrow, God willing","En bimbi, si Alla jaɓii.":"See you in the morning, God willing",
+ "En ñalorma, si Alla jaɓii.":"See you in the afternoon, God willing","En jemma, si Alla jaɓii.":"See you tonight, God willing",
+ "Hiɗa e jam?":"Is everything good?","Ko yettere Alla.":"Thank God."};
+/* the time of day, for opening and for leaving */
+const HDAY=[
+ {to:10,ask:[["A waalii e jam?","Did you sleep well?"],["A finii e jam?","Did you get up well?"]],
+  back:[["On waalii e jam?","Did you sleep well? (to an elder)"],["On finii e jam?","Did you get up well? (to an elder)"]],
+  bye:["Ñallen e jam, si Alla jaɓii.","Let’s have a good day!"],see:"En ñalorma, si Alla jaɓii."},
+ {to:12,ask:[["A weetii e jam?","Did you have a good morning?"]],back:[["On weetii e jam?","Did you have a good morning? (to an elder)"]],
+  bye:["Ñallen e jam, si Alla jaɓii.","Let’s have a good day!"],see:"En ñalorma, si Alla jaɓii."},
+ {to:17,ask:[["A ñallii e jam?","Did you have a good afternoon?"]],back:[["On ñallii e jam?","Did you have a good afternoon? (to an elder)"]],
+  bye:["Hiiren e jam, si Alla jaɓii.","Let’s have a good evening!"],see:"En jemma, si Alla jaɓii."},
+ {to:24,ask:[["A hiirii e jam?","Did you have a good evening?"]],back:[["On hiirii e jam?","Did you have a good evening? (to an elder)"]],
+  bye:["Waalen e jam, si Alla jaɓii.","Let’s sleep well!"],see:"En janngo, si Alla jaɓii."}];
+function hDay(){ const h=new Date().getHours(); return HDAY.find(function(d){return h<d.to})||HDAY[3] }
+function hOpenSet(){
+ const d=hDay(), k=Math.floor(Math.random()*d.ask.length), a=d.ask[k], b=d.back[k];
+ return {rounds:[
+  {watch:[[HF.mum,a[0],a[1]]],opts:["Jam tun!","Yettere Alla!","Oo!"],right:["Jam tun!","Yettere Alla!"]},
+  {elder:1,ask1:1,opts:[a[0],b[0],"Oo!"],right:[b[0]],ren:{[b[0]]:b[1]},after:[[HF.mum,"Jam tun!","All good!"]]}]};
+}
+function hByeSet(){
+ const d=hDay(), alt=d.see==="En janngo, si Alla jaɓii."?"En bimbi, si Alla jaɓii.":d.see;
+ return {rounds:[{watch:[[HF.mum,d.bye[0],d.bye[1]]],
+  opts:[d.see,"Jaaraama!","Hiɗa e jam?"],right:[d.see,alt,"Awa, si Alla jaɓii."]},
+  ]};
+}
+function hlSlug(t){ return String(t).toLowerCase().replace(/ɓ/g,"bh").replace(/ɗ/g,"dh").replace(/ñ/g,"ny")
+  .replace(/ƴ/g,"yh").replace(/[’']/g,"").replace(/[^a-z ]/g," ").trim().replace(/\s+/g,"-") }
+function hlClip(t){ return "hail/"+hlSlug(t)+".mp3" }
+/* every phrase the cards can say, for the recording list */
+function hlAllLines(){
+ const out=new Set();
+ function add(t){ if(t&&/[a-z]/i.test(t)) out.add(t) }
+ Object.keys(HAILS).forEach(function(k){ HAILS[k].rounds.forEach(function(r){
+  (r.watch||[]).forEach(function(w){ if(!w[4]) add(w[1]) }); (r.after||[]).forEach(function(w){ add(w[1]) });
+  (r.meet||[]).forEach(function(w){ add(w[1]) }); (r.opts||[]).forEach(add) }) });
+ HDAY.forEach(function(d){ d.ask.concat(d.back).forEach(function(x){ add(x[0]) }); add(d.bye[0]); add(d.see) });
+ ["En bimbi, si Alla jaɓii.","Awa, si Alla jaɓii.","Yettere Alla!"].forEach(add);
+ return Array.from(out);
+}
+
+let HL=null;
+function hailCss(){
+ if(document.getElementById("hlcss")) return;
+ const s=document.createElement("style"); s.id="hlcss";
+ s.textContent=`
+.hl-scrim{position:fixed;inset:0;z-index:9000;background:rgba(16,22,40,.45);display:flex;align-items:flex-end;justify-content:center;animation:hlfade .25s ease both}
+.hl-card{width:100%;max-width:460px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:hlup .35s cubic-bezier(.2,.9,.3,1) both;color:var(--ink)}
+.hl-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hl-top .hl-pl{font-family:'FulSerif',serif;font-weight:800;font-size:19px;color:var(--unit)}
+.hl-x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--muted);cursor:pointer}
+.hl-th{display:flex;flex-direction:column;gap:10px;background:var(--unit-bg,#EEF0F8);border-radius:18px;padding:14px 10px;min-height:120px}
+.hl-ln{display:flex;align-items:flex-end;gap:8px;animation:hlpop .3s ease both}
+.hl-ln.me{flex-direction:row-reverse}
+.hl-f{font-size:30px;line-height:1;flex:none;width:44px;text-align:center}
+.hl-ln.me .hl-f{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:28px}
+.hl-ln.me .hl-f img{width:100%;height:100%;object-fit:cover}
+.hl-b{max-width:78%;border:0;text-align:left;background:#fff;border-radius:18px 18px 18px 6px;padding:9px 13px;cursor:pointer;box-shadow:0 1px 3px rgba(16,28,69,.08);color:var(--ink);position:relative}
+.hl-ln.me .hl-b{background:#FFF3D6;border-radius:18px 18px 6px 18px}
+.hl-b b{display:block;font-family:'FulSerif',serif;font-size:21px;font-weight:800;line-height:1.25}
+.hl-b small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.hl-b.big b{font-size:44px;font-family:inherit}
+.hl-b.q{min-width:64px;text-align:center;border:2px dashed var(--line);background:transparent;box-shadow:none}
+.hl-b.q b{color:var(--muted)}
+.hl-b.on{animation:hlpulse .7s ease}
+.hl-chip{position:absolute;top:-9px;right:10px;background:#C9971C;color:#fff;font-size:10px;font-weight:800;border-radius:9px;padding:2px 7px}
+.hl-op{display:grid;gap:9px;margin-top:12px}
+.hl-o{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;text-align:left;cursor:pointer;color:var(--ink)}
+.hl-o b{font-family:'FulSerif',serif;font-size:19px;font-weight:800}
+.hl-o.no{animation:hlshake .35s;opacity:.4}
+.hl-o .hl-s{opacity:.5;font-size:16px}
+.hl-mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.hl-m{border:2px solid var(--line);border-radius:16px;background:#fff;padding:12px 6px;text-align:center;cursor:pointer;color:var(--ink)}
+.hl-m i{display:block;font-style:normal;font-size:30px}
+.hl-m b{display:block;font-family:'FulSerif',serif;font-size:17px;font-weight:800;margin-top:4px}
+.hl-m small{display:block;font-size:11px;color:var(--muted)}
+.hl-m.ok{border-color:var(--unit);background:var(--unit-bg,#EEF0F8)}
+.hl-go{margin:14px 0 0 auto;display:block;min-height:52px;min-width:120px;border:0;border-radius:26px;background:var(--unit);color:#fff;font-size:22px;font-weight:800;cursor:pointer;animation:hlnudge 1.6s ease-in-out infinite}
+.hl-dots{display:flex;gap:5px;padding:10px 6px}.hl-dots i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:hlblink 1s infinite}
+.hl-dots i:nth-child(2){animation-delay:.2s}.hl-dots i:nth-child(3){animation-delay:.4s}
+.byebtn{display:flex;align-items:center;gap:8px;margin:4px auto 14px;min-height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line);background:#fff;font-family:'FulSerif',serif;font-size:19px;font-weight:800;color:var(--ink);cursor:pointer}
+@keyframes hlfade{from{opacity:0}}@keyframes hlup{from{transform:translateY(40px);opacity:0}}
+@keyframes hlpop{from{opacity:0;transform:translateY(6px)}}@keyframes hlpulse{50%{transform:scale(1.05)}}
+@keyframes hlshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes hlnudge{50%{transform:translateY(-3px)}}@keyframes hlblink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.hl-scrim *,.hl-scrim{animation:none!important}}`;
+ document.head.appendChild(s);
+}
+function hailOpen(key,set,title){
+ if(HL) return;
+ hailCss();
+ HL={key:key,set:set,title:title||"",r:0,lines:[],stage:"watch",wi:0,tried:{},met:{},busy:false};
+ const el=document.createElement("div"); el.className="hl-scrim"; el.id="hl";
+ el.addEventListener("click",hailClick);
+ document.body.appendChild(el);
+ hailRound();
+}
+function hailRound(){
+ const r=HL.set.rounds[HL.r];
+ HL.tried={}; HL.met={}; HL.wi=0;
+ if(r.meet){ HL.stage="meet"; hailDraw(); return }
+ HL.stage="watch"; hailWatch();
+}
+function hailWatch(){
+ const r=HL.set.rounds[HL.r], w=r.watch||[];
+ if(HL.wi>=w.length){ HL.stage="ask"; hailDraw(); return }
+ HL.busy=true; HL.nf=w[HL.wi][0]; hailDraw();
+ setTimeout(function(){ if(!HL) return;
+  const ln=w[HL.wi++]; HL.lines.push({f:ln[0],t:ln[1],en:ln[2],chip:ln[3],big:ln[4]});
+  HL.busy=false; hailDraw(); if(!ln[4]) hailSay(ln[1]);
+  setTimeout(function(){ if(HL) hailWatch() }, HL.wi<w.length?1300:500);
+ }, HL.lines.length?650:350);
+}
+function hailAfter(){
+ const r=HL.set.rounds[HL.r], a=r.after||[];
+ if(!a.length){ hailNextRound(); return }
+ HL.busy=true; HL.stage="after"; HL.nf=a[0][0]; hailDraw();
+ let i=0; (function step(){ if(!HL) return;
+  const ln=a[i++]; HL.lines.push({f:ln[0],t:ln[1],en:ln[2]}); HL.busy=false; hailDraw(); hailSay(ln[1]);
+  if(i<a.length) setTimeout(step,1300); else setTimeout(hailNextRound,700);
+ })();
+}
+function hailNextRound(){
+ if(!HL) return;
+ if(HL.r<HL.set.rounds.length-1){ HL.stage="between"; hailDraw(); return }
+ HL.stage="end"; hailDraw();
+}
+function hailSay(t,btn){ try{ play(btn||null,hlClip(t)) }catch(e){} }
+function hailFace(f){ return f==="me"?avaHTML(""):f }
+function hailDraw(){
+ const el=document.getElementById("hl"); if(!el||!HL) return;
+ const r=HL.set.rounds[HL.r];
+ let th=HL.lines.map(function(l,i){
+  const me=l.f==="me";
+  return `<div class="hl-ln${me?" me":""}"><span class="hl-f">${hailFace(l.f)}</span>
+   <button class="hl-b${l.big?" big":""}" ${l.big?"":`data-hls="${i}"`}>${l.chip?`<span class="hl-chip">On</span>`:""}
+    <b>${esc(l.t)}</b>${l.en?`<small>${esc(l.en)}</small>`:""}</button></div>`}).join("");
+ if(HL.busy){ th+=`<div class="hl-ln"><span class="hl-f">${HL.nf||""}</span><span class="hl-b"><span class="hl-dots"><i></i><i></i><i></i></span></span></div>` }
+ let below="";
+ if(HL.stage==="ask"){
+  th+=`<div class="hl-ln me"><span class="hl-f">${avaHTML("")}</span><span class="hl-b q">${HL.hint?`<span class="hl-chip">On</span>`:""}<b>?</b></span></div>`;
+  const opts=r.opts.slice().sort(function(a,b){return (a+HL.r).length-(b+HL.r).length||a.localeCompare(b)});
+  below=`<div class="hl-op">${opts.map(function(o){
+   return `<button class="hl-o${HL.tried[o]?" no":""}" data-hlo="${esc(o)}"><b>${esc(o)}</b><span class="hl-s">🔈</span></button>`}).join("")}</div>`;
+ }
+ if(HL.stage==="meet"){
+  below=`<div class="hl-mt">${r.meet.map(function(m,i){
+   return `<button class="hl-m${HL.met[i]?" ok":""}" data-hlm="${i}"><i>${m[0]}</i><b>${esc(m[1])}</b><small>${esc(m[2])}</small></button>`}).join("")}</div>`;
+  if(Object.keys(HL.met).length>=r.meet.length) below+=`<button class="hl-go" data-hlgo aria-label="Next">›</button>`;
+  th=`<div class="hl-ln"><span class="hl-f">${HF.old}</span><span class="hl-b big"><b>🤝</b></span></div>`;
+ }
+ if(HL.stage==="between"||HL.stage==="end") below=`<button class="hl-go" data-hlgo aria-label="Next">${HL.stage==="end"?"✓":"›"}</button>`;
+ el.innerHTML=`<div class="hl-card" role="dialog" aria-label="Greeting">
+  <div class="hl-top"><span class="hl-pl">${esc(HL.title)}</span>
+   <button class="hl-x" data-hlx aria-label="Close">×</button></div>
+  <div class="hl-th">${th}</div>${below}</div>`;
+}
+function hailClick(e){
+ e.stopPropagation();
+ if(!HL) return;
+ const t=e.target.closest("button"); if(!t) return;
+ const d=t.dataset, r=HL.set.rounds[HL.r];
+ try{ actx() }catch(err){}
+ if(d.hlx!==undefined){ hailClose(); return }
+ if(d.hls!==undefined){ const l=HL.lines[+d.hls]; if(l){ t.classList.remove("on"); void t.offsetWidth; t.classList.add("on"); hailSay(l.t) } return }
+ if(d.hlm!==undefined){ const m=r.meet[+d.hlm]; HL.met[d.hlm]=1; hailSay(m[1]); try{sTap()}catch(err){} hailDraw(); return }
+ if(d.hlo!==undefined){
+  const o=d.hlo; hailSay(o);
+  if(r.right.indexOf(o)>=0){
+   try{sGood()}catch(err){}
+   HL.lines.push({f:"me",t:o,en:(r.ren&&r.ren[o])||HGLOSS[o]||"",chip:r.elder&&/^On |ɗon /.test(o)});
+   HL.hint=false; HL.stage="said"; hailDraw(); setTimeout(hailAfter,900);
+  } else {
+   try{sOops()}catch(err){} HL.tried[o]=1; if(r.elder) HL.hint=true; hailDraw();
+   setTimeout(function(){ if(HL){ HL.tried={}; hailDraw() } },700);
+  }
+  return }
+ if(d.hlgo!==undefined){
+  try{sMove()}catch(err){}
+  if(HL.stage==="meet"){ if(HL.r<HL.set.rounds.length-1){ HL.r++; hailRound() } else hailClose(); return }
+  if(HL.stage==="between"){ HL.r++; hailRound(); return }
+  hailClose(); return }
+}
+function hailClose(){
+ if(!HL) return;
+ if(HL.key){ if(!S.hail) S.hail=new Set(); S.hail.add(HL.key); try{saveState()}catch(e){} }
+ const el=document.getElementById("hl"); if(el) el.remove();
+ HL=null;
+}
+/* called from render(): has the child just landed somewhere that greets? */
+function hailCheck(){
+ if(HL||S.view!=="act"||!S.act) return;
+ if(!S.hail) S.hail=new Set();
+ const a=ACTS[S.act]; let key=a&&HAILPLACE[a.place];
+ if(!key&&S.act===HAILS.kin.at&&S.done.has(HAILS.kin.after)) key="kin";
+ if(!key||S.hail.has(key)) return;
+ const act=S.act;
+ setTimeout(function(){ if(!HL&&S.view==="act"&&S.act===act&&!S.hail.has(key))
+  hailOpen(key,HAILS[key],HAILS[key].place||(ACTS[act]&&ACTS[act].place)||"") },700);
+}
+/* opening the course: once per visit, once the home stop has been met */
+function hailHello(){
+ if(!S.done||!S.done.has("greet")) return;
+ setTimeout(function(){ if(!HL&&S.view!=="act") hailOpen(null,hOpenSet(),"Galle") },900);
+}
+document.body.addEventListener("click",function(e){
+ const b=e.target.closest&&e.target.closest("[data-bye]");
+ if(b&&!HL) hailOpen(null,hByeSet(),"Oo!");
+});
 
 /* ---- Pita: who is who ---- */
 /* ---- Pita: who is who ----
@@ -12902,6 +13165,7 @@ function render(){
  try{placeKeep()}catch(e){}
  try{saveState()}catch(e){}
  try{histNote()}catch(e){}
+ try{hailCheck()}catch(e){}   /* v296: a town that greets */
  if(S.view==="act"){
   const a=ACTS[S.act],u=UNITS[stopOf(S.act)];
   document.documentElement.style.setProperty("--unit",u.c);
@@ -13451,6 +13715,7 @@ function saveState(){
    pv:S.previewAll,
    charms:Array.from(S.charms||[]),
    place:S.place||{},
+   hail:Array.from(S.hail||[]),
    lid:S.learnerId||null
   }) };
  try{
@@ -13475,6 +13740,7 @@ function loadState(){
   if(Array.isArray(d.charms)) S.charms=new Set(d.charms);
   if(d.place&&typeof d.place==="object"&&d.place.__build===PLACE_BUILD) S.place=d.place;
   if(typeof d.lid==="string") S.learnerId=d.lid;
+  if(Array.isArray(d.hail)) S.hail=new Set(d.hail);
   if(typeof d.snd==="boolean") SND.on=d.snd;
   if(typeof d.lmk==="boolean") S.longMark=d.lmk;
   /* v236: every Fouta is open unless a grown-up has turned that off */
@@ -14799,6 +15065,7 @@ function readLearner(){
 try{loadState()}catch(e){}
 try{readLearner()}catch(e){}
 render();
+try{hailCss();hailHello()}catch(e){}   /* v296: greeted by the time of day */
 
 
 /* ---- keeping the course on the device (restored from v179) ----
