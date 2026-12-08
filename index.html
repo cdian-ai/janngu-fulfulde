@@ -5488,8 +5488,8 @@ const SHAPES=[
    is a setting, applied once as the clip is loaded, and every path in the code
    below can go on saying .mp3 without a single one of them being wrong.
    Change AUDIO.ext to ".mp3" if the library is ever re-cut. */
-const BUILD="v296 · 8 December 2026";
-const AUDIO={base:"audio/",ext:".m4a?v=296",last:"—",el:{},buf:{},cur:null,src:null,order:[],
+const BUILD="v297 · 8 December 2026";
+const AUDIO={base:"audio/",ext:".m4a?v=297",last:"—",el:{},buf:{},cur:null,src:null,order:[],
  missing:{},scope:null};
 /* ---- when there is no sound ----
    Every clip path in this course is wired and none of them is recorded yet, so
@@ -11971,6 +11971,12 @@ function greet(){
      - after the family words at Pita's kin stop, the family is asked after.
    None of it is scored and every card can be closed. A greeting the child has
    met is stamped in S.hail so it greets them once, not on every landing.
+   v297: Albarka is the child's thanks for food or a gift, said to the cook,
+   the host or the giver — never an elder's reply. Dalaba is now an elder
+   handing over a mango and the child saying Albarka!; Fugumba ends on the
+   child's Yaafoɗon yandi, with nothing put in the grandmother's mouth. Both
+   keys were renamed (dalaba2, fugumba2) so a child who met the old cards
+   meets the corrected ones.
    Clips: audio/hail/<slug>.m4a, one per phrase, slug made by hlSlug() — the
    full list is in the drawer and in the README.
    ========================================================================== */
@@ -11986,15 +11992,13 @@ const HAILS={
  pita:{place:"Pita",rounds:[{watch:[[HF.kid,"Hiɗon e jam?","Is everything good? (to an elder)",1],[HF.gran,"Jam tun!","All good!"],
     [HF.gran,"Hiɗa e jam?","Is everything good?"]],
    opts:["Ko yettere Alla.","Oo!","Awa."],right:["Ko yettere Alla.","Jam tun!"],ren:{"Ko yettere Alla.":"Thank God."}}]},
- dalaba:{place:"Dalaba",rounds:[{watch:[[HF.old,"🥭","",0,1]],elder:1,
-   opts:["Jaaraama!","On jaaraama!","Oo!"],right:["On jaaraama!"],ren:{"On jaaraama!":"Thank you! (to an elder)"},
-   after:[[HF.old,"Albarka!","Blessing"]]}]},
+ dalaba2:{place:"Dalaba",rounds:[{watch:[[HF.old,"\ud83e\udd6d","",0,1]],
+   opts:["Albarka!","Jaaraama!","Oo!"],right:["Albarka!"],ren:{"Albarka!":"Thank you! (for food or a gift)"}}]},
  timbo:{place:"Timbo",rounds:[{watch:[[HF.old+HF.gran+HF.old,"🗣️","",0,1]],elder:1,
    opts:["Accee hakkee yandi.","Oo!","Jam tun!"],right:["Accee hakkee yandi."],ren:{"Accee hakkee yandi.":"Please excuse me (to elders, to a group)"},
    after:[[HF.old,"Awa.","OK"]]}]},
- fugumba:{place:"Fugumba",rounds:[{watch:[[HF.gran,"💥","",0,1]],elder:1,
-   opts:["Yaafoɗon yandi.","Jaaraama!","Oo!"],right:["Yaafoɗon yandi."],ren:{"Yaafoɗon yandi.":"Please excuse me (to an elder)"},
-   after:[[HF.gran,"Albarka.","Blessing"]]}]},
+ fugumba2:{place:"Fugumba",rounds:[{watch:[[HF.gran,"\ud83d\udca5","",0,1]],elder:1,
+   opts:["Yaafo\u0257on yandi.","Jaaraama!","Oo!"],right:["Yaafo\u0257on yandi."],ren:{"Yaafo\u0257on yandi.":"Please excuse me (to an elder)"}}]},
  labe:{place:"Labe",rounds:[{meet:[["🙂","Eyyo.","Yes"],["🙁","Oo’o.","No"],["🙏","Oo’owoye.","No (stronger, more polite)"]]}]},
  kin:{after:"kinfolk",at:"mpens",rounds:[
    {watch:[[HF.gran,"Ɓeyngure nden no e jam?","Is your family well?"]],opts:["Jam tun!","Oo!","Awa."],right:["Jam tun!","Yettere Alla!"]},
