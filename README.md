@@ -102,7 +102,6 @@ One clip per phrase, whoever says it:
 | Hiɗa e jam? | `audio/hail/hidha-e-jam.m4a` |
 | Ko yettere Alla. | `audio/hail/ko-yettere-alla.m4a` |
 | Albarka! | `audio/hail/albarka.m4a` |
-| On jaaraama! | `audio/hail/on-jaaraama.m4a` |
 | Accee hakkee yandi. | `audio/hail/accee-hakkee-yandi.m4a` |
 | Yaafoɗon yandi. | `audio/hail/yaafodhon-yandi.m4a` |
 | Eyyo. | `audio/hail/eyyo.m4a` |
